@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Walidacja</title>
+</head>
+<body>
+    <h2>Egzamin: INF03</h2>
+    <label for="imie" >Imię:</label>
+    <input type="text" id="imie" name="imie"><br><br>
+    <label for="nazwisko">Nazwisko:</label> 
+    <input type="text" id="nazwisko" name="nazwisko"><br><br>
+    <input type="checkbox" id="regulamin">
+    <label for="regulamin">Akceptuję regulamin</label><br><br>
+    <button onclick="Sprawdz()">Wyślij</button> 
+    <p id="wynik"></p>
+    <script>
+        function Sprawdz() {
+            let imie = document.getElementById("imie").value;
+            let nazwisko = document.getElementById("nazwisko").value;
+            let regulamin = document.getElementById("regulamin").checked;
+            let wynik = document.getElementById("wynik");
+            if(!regulamin) { wynik.innerHTML = "Musisz zaakceptowac regulamin";}
+            else if(imie == "") { wynik.innerHTML = "Musisz podać imie";}
+            else if(nazwisko == "") { wynik.innerHTML = "Musisz podać nazwisko";}
+            else { wynik.innerHTML = "Dane zapisane uzytkowniku " + imie + " " + nazwisko;}
+        }
+    </script>
+</body>
+</html>
